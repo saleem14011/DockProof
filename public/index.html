@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DockProof · Freight review</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="polish.css">
+</head>
+<body>
+<div id="desk"><header><div class="wrap bar">
+<a class="brand" href="#freight"><img src="logo.svg" alt="">DockProof</a>
+<nav aria-label="Workspace"><a href="#freight">Freight analysis</a><a href="#review">Review</a><a href="#memory">Memory bank</a><a href="#activity">Activity</a></nav>
+<button type="button" class="theme-control" data-do="theme" aria-label="Switch color theme">Light / Dark</button><button class="status" id="status" data-do="setup">Starting…</button>
+</div></header>
+<main class="wrap" id="main"><p>Loading freight data…</p></main>
+<footer class="wrap"><span>DockProof &nbsp; · &nbsp; Freight review &nbsp; · &nbsp; No payments or emails sent</span><div class="buttons"><button class="link" data-do="video">Record demo</button><button class="link" data-do="guide">Demo guide</button></div></footer>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status"></div><div id="busy" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>

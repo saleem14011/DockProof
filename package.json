@@ -1,0 +1,9 @@
+{
+  "name": "dockproof",
+  "version": "1.1.0",
+  "description": "A memory-assisted freight detention review desk",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node server.mjs", "test": "node --test test/*.test.mjs", "check:live": "node check-live.mjs" }
+}

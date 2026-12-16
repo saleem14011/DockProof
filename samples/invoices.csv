@@ -1,0 +1,4 @@
+invoice_id,carrier,origin,receiving_hub,delivery_date,gate_wait_min,standard_free_min,hourly_rate_inr,waiting_fee_inr
+DF-3061,Deccan Freight,Chennai,Hyderabad DC,2026-12-10,150,60,3000,4500
+DF-3062,Deccan Freight,Pune,Bengaluru DC,2026-12-12,180,60,3000,6000
+SK-3063,Skyline Cargo,Pune,Hyderabad DC,2026-12-11,180,60,3000,6000
