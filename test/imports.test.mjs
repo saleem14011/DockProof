@@ -51,3 +51,9 @@ test('the original Olist schema is accepted, duplicate item keys rejected',()=>{
   assert.equal(freightRows(h+row)[0].freight,1329)
   assert.throws(()=>freightRows(h+row+row))
 })
+test('freight rows reject impossible dates and accept leap days',()=>{
+  const h='order_id,order_item_id,shipping_limit_date,price,freight_value'
+  const row=date=>`${h}\n00010242fe8c5a6d1ba2dd792cb16214,1,${date},10.00,1.00`
+  assert.throws(()=>freightRows(row('2026-02-30')))
+  assert.equal(freightRows(row('2024-02-29'))[0].date,'2024-02-29')
+})
