@@ -33,6 +33,11 @@ export function parseInvoices(text){
   if(rows.length>100)throw Error('Choose a file of up to 100 invoices.')
   return rows.map(row=>Object.fromEntries(invoiceKeys.map((k,n)=>[k,row[indexes[n]]])))
 }
+function calendarDay(value){
+  if(!/^\d{4}-\d\d-\d\d$/.test(value))return false
+  const date=new Date(value+'T00:00:00Z')
+  return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value
+}
 export function freightRows(text){
   const [h,...rows]=csvTable(text)
   const cols=(h.includes('order_id')?['order_id','order_item_id','shipping_limit_date','price','freight_value']:
@@ -43,7 +48,7 @@ export function freightRows(text){
     const [ref,item,limit,price,freight]=cols.map(i=>row[i])
     const key=ref+'/'+item
     if(!/^(?:[0-9a-f]{8}|[0-9a-f]{32})$/i.test(ref)||!/^\d+$/.test(item)||seen.has(key)||
-       !/^\d{4}-\d\d-\d\d/.test(limit)||![price,freight].every(a=>/^\d{1,9}(\.\d{1,2})?$/.test(a))||Number(price)<=0)
+       !calendarDay(limit.slice(0,10))||![price,freight].every(a=>/^\d{1,9}(\.\d{1,2})?$/.test(a))||Number(price)<=0)
       throw Error('Invalid or duplicate order item on row '+(n+2)+'.')
     seen.add(key)
     return {ref,item,date:limit.slice(0,10),price:Math.round(Number(price)*100),freight:Math.round(Number(freight)*100)}
